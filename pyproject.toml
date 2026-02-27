@@ -1,8 +1,8 @@
 [project]
-name = "mcp-server-vision"
+name = "iflow-mcp_kanishksinghp-mcp-server-vision"
 version = "0.1.0"
 description = "Vision MCP server."
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 dependencies = [
     "httpx>=0.28.1",
     "mcp[cli]>=1.6.0",
@@ -16,11 +16,17 @@ keywords = ["vision", "software intelligence", "software mapping", "mcp", "llm"]
 license = { text = "MIT" }
 
 [project.scripts]
-mcp-server-vision = "mcp_server_vision:main"
+iflow-mcp_kanishksinghp-mcp-server-vision = "mcp_server_vision:main"
 
 [build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["graph_tools*", "mcp_server_vision*"]
 
 [tool.uv]
 dev-dependencies = ["pyright>=1.1.389"]

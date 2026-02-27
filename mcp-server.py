@@ -1,4 +1,4 @@
-​​from mcp.server.fastmcp import FastMCP, Context
+from mcp.server.fastmcp import FastMCP, Context
 from mcp.server.fastmcp.prompts import base
 
 from pydantic import Field
@@ -359,7 +359,7 @@ async def applications_transactions(ctx: Context,
         url_query = f"applications/{application}/transactions"
         first_arg = True
         for k, v in criteria.items():
-             url_query += f"{"?" if first_arg else "&"}{k}={quote(v)}" # Use quote for filter values
+             url_query += f'{"?" if first_arg else "&"}{k}={quote(v)}' # Use quote for filter values
              first_arg = False
 
         progress +=1
@@ -457,7 +457,7 @@ async def applications_data_graphs(ctx: Context,
         url_query = f"applications/{application}/datagraphs"
         first_arg = True
         for k, v in criteria.items():
-             url_query += f"{"?" if first_arg else "&"}{k}={quote(v)}" # Use quote for filter values
+             url_query += f'{"?" if first_arg else "&"}{k}={quote(v)}' # Use quote for filter values
              first_arg = False
  
         progress +=1
@@ -1454,7 +1454,7 @@ async def transactions(application: str, ctx: Context,
             if len(parts) == 3:
                 k, o, v = parts
                 if k in ['name','fullname','type'] and o == 'contains':
-                    url_query += f"&{k}={quote(v)}"
+                    url_query += f'&{k}={quote(v)}'
                     criteria[k] = v
 
 
@@ -2151,7 +2151,7 @@ async def data_graphs(application: str, ctx: Context,
             if len(parts) == 3:
                 k, o, v = parts
                 if k in ['name','fullname','type'] and o == 'contains':
-                    url_query += f"&{k}={quote(v)}"
+                    url_query += f'&{k}={quote(v)}'
                     criteria[k] = v
 
     ctx.info(f"Processing {url_query} for {ctx.request_id} of {ctx.client_id}")
@@ -2847,7 +2847,7 @@ async def data_graph_graph_focus(application: str,
 #         url_query += f"&fullname={qualified_name}"
 
 #     if file_path is not None:
-#         url_query += f"&filepath={quote(file_path)}"
+#         url_query += f'&filepath={quote(file_path)}'
 
 #     if type is not None:
 #         url_query += f"&type={type}"
@@ -2938,7 +2938,7 @@ async def objects(application: str,
             if len(parts) == 3:
                 k, o, v = parts
                 if k in ['name','fullname','mangling','type','filepath'] and o == 'contains':
-                    url_query += f"&{k}={quote(v)}" # Use quote for filter values
+                    url_query += f'&{k}={quote(v)}' # Use quote for filter values
                     criteria[k] = v
                 # Add other operators if needed
             # Handle invalid filter format?
@@ -3025,8 +3025,8 @@ async def objects(application: str,
 #             args_str.append(f"fullname={qualified_name}")
 
 #         if file_path is not None and file_path != "":
-#             url_query += f"&filepath={quote(file_path)}"
-#             args_str.append(f"filepath={quote(file_path)}")
+#             url_query += f'&filepath={quote(file_path)}'
+#             args_str.append(f'filepath={quote(file_path)}")
 
 #         if type is not None and type != "":
 #             url_query += f"&type={type}"
@@ -3261,7 +3261,7 @@ async def object_details(application: str,
     else:
         url_query = f"applications/{application}/objects?limit={vision_server.page_size}"
         for k, v in criteria.items():
-             url_query += f"&{k}={quote(v)}" # Use quote for filter values
+             url_query += f'&{k}={quote(v)}' # Use quote for filter values
 
         ctx.info(f"Processing {url_query} for {ctx.request_id} of {ctx.client_id}")
         progress += 1
@@ -3484,7 +3484,7 @@ async def source_files(application: str, ctx: Context,  file_path: str,
     progress = 1
 
 
-    url_query = f"applications/{application}/source-files?filepath={quote(file_path)}"
+    url_query = f'applications/{application}/source-files?filepath={quote(file_path)}'
 
     ctx.info(f"Processing {url_query} for {ctx.request_id} of {ctx.client_id}")
     await ctx.report_progress(progress)
@@ -3553,7 +3553,7 @@ async def source_file_details(application: str,
 
     intro_text = f"Details ({nature}) about code elements defined in source files matching {file_path} in application:"
  
-    url_query = f"applications/{application}/source-files?filepath={quote(file_path.replace(vision_server._get_root_dir(),""))}"
+    url_query = f'applications/{application}/source-files?filepath={quote(file_path.replace(vision_server._get_root_dir(),""))}'
 
     await ctx.report_progress(progress)
     data = await vision_server._make_vision_request(url_query)
@@ -3568,7 +3568,7 @@ async def source_file_details(application: str,
 
     file_details = []
     for i, f in enumerate(files):
-        url_query = f"applications/{application}/source-file?relpath={quote(f)}&nature={nature}"
+        url_query = f'applications/{application}/source-file?relpath={quote(f)}&nature={nature}'
         ctx.info(f"Processing {url_query} for {ctx.request_id} of {ctx.client_id}")
         progress += 1
         await ctx.report_progress(progress)
@@ -3614,7 +3614,7 @@ async def source_file_details(application: str,
 
 #     intro_text = f"Details about source files with code elements calling code elements of source files matching {file_path} in application:"
 
-#     url_query = f"applications/{application}/objects?limit={vision_server.page_size}&filepath={quote(file_path)}"
+#     url_query = f'applications/{application}/objects?limit={vision_server.page_size}&filepath={quote(file_path)}'
 
 #     await ctx.report_progress(progress)
 #     data = await vision_server._make_vision_request(url_query)
@@ -3636,7 +3636,7 @@ async def source_file_details(application: str,
 
 #     file_dependency_details = []
 #     for i, f in enumerate(files):
-#         url_query = f"applications/{application}/objects?limit={vision_server.page_size}&filepath={quote(f)}"
+#         url_query = f'applications/{application}/objects?limit={vision_server.page_size}&filepath={quote(f)}'
 #         ctx.info(f"Processing {url_query} for {ctx.request_id} of {ctx.client_id}")
 #         progress += 1
 #         await ctx.report_progress(progress)
@@ -3750,7 +3750,7 @@ async def transactions_using_object(application: str,
     else:
         url_query = f"applications/{application}/objects?limit={vision_server.page_size}"
         for k, v in criteria.items():
-             url_query += f"&{k}={quote(v)}" # Use quote for filter values
+             url_query += f'&{k}={quote(v)}' # Use quote for filter values
 
 
         progress += 1
@@ -3891,7 +3891,7 @@ async def data_graphs_involving_object(application: str,
     else:
         url_query = f"applications/{application}/objects?limit={vision_server.page_size}"
         for k, v in criteria.items():
-             url_query += f"&{k}={quote(v)}" # Use quote for filter values
+             url_query += f'&{k}={quote(v)}' # Use quote for filter values
 
         progress += 1
         await ctx.report_progress(progress)

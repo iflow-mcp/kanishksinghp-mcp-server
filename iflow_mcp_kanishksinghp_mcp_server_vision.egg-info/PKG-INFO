@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: iflow-mcp_kanishksinghp-mcp-server-vision
+Version: 0.1.0
+Summary: Vision MCP server.
+Author-email: Philippe-Emmanuel Douziech <temp@gmail.com>
+License: MIT
+Keywords: vision,software intelligence,software mapping,mcp,llm
+Requires-Python: >=3.11
+Requires-Dist: httpx>=0.28.1
+Requires-Dist: mcp[cli]>=1.6.0
+Requires-Dist: networkx>=3.4.2
+Requires-Dist: numpy>=2.2.5

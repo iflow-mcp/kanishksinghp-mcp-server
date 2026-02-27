@@ -1,0 +1,2 @@
+[console_scripts]
+iflow-mcp_kanishksinghp-mcp-server-vision = mcp_server_vision:main
